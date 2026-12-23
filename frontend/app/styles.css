@@ -1,0 +1,210 @@
+@import "../public/guest/studio.css";
+@font-face {
+  font-family: DM;
+  src: url(/guest/DMSans_400Regular.ttf);
+}
+@font-face {
+  font-family: DM;
+  src: url(/guest/DMSans_700Bold.ttf);
+  font-weight: bold;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    16px/1.5 DM,
+    Arial;
+  background: #f4f5fa;
+  color: #171927;
+}
+.app {
+  max-width: 1120px;
+  margin: auto;
+  padding: 0 5vw 80px;
+}
+.app .top,
+.app .top div,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.app .top {
+  justify-content: space-between;
+  padding: 25px 0;
+  border-bottom: 1px solid #dadbe6;
+  margin-bottom: 56px;
+}
+.app .top a,
+.app .top button {
+  color: #313345;
+  text-decoration: none;
+  padding: 0;
+}
+.app .top .logo {
+  color: #191a29;
+  font-weight: bold;
+  font-size: 24px;
+  letter-spacing: 0.14em;
+}
+.app a,
+.app button {
+  color: #3b3fce;
+  cursor: pointer;
+}
+.app a:hover,
+.app button:hover {
+  opacity: 0.76;
+}
+.app button,
+.app input,
+.app textarea,
+.app select {
+  font: inherit;
+  padding: 10px 14px;
+  border: 0;
+  background: none;
+}
+.app :disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.app .solid {
+  background: #191a23;
+  color: white;
+  border-radius: 99px;
+  padding: 12px 24px;
+}
+.app h1,
+.app h2 {
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  margin: 0 0 18px;
+}
+.app h1 {
+  font-size: clamp(38px, 5vw, 72px);
+}
+.app h2 {
+  font-size: 1.7rem;
+}
+.app p,
+.detail {
+  color: #54596c;
+}
+.app p,
+.panel {
+  overflow-wrap: anywhere;
+}
+.app .panel {
+  border: 1px solid #dddfea;
+  background: white;
+  padding: clamp(17px, 3vw, 38px);
+  border-radius: 22px;
+  margin: 22px 0;
+  box-shadow: 0 12px 32px #2a227207;
+}
+.app .auth {
+  max-width: 470px;
+  margin: auto;
+}
+.app .auth h1 {
+  font-size: 40px;
+}
+.app label {
+  display: block;
+  margin: 14px 0;
+}
+.app input:not([type="checkbox"]),
+.app textarea,
+.app select {
+  display: block;
+  border: 1px solid #cccddd;
+  border-radius: 12px;
+  margin-top: 6px;
+  width: 100%;
+  background: #fafaff;
+  color: inherit;
+}
+.app textarea,
+.app .output {
+  font-size: 1.25rem;
+  min-height: 160px;
+  resize: vertical;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.app .output {
+  margin: 18px 0;
+}
+.app .match {
+  padding: 0 4px;
+  background: #e0e2ff;
+  border-radius: 5px;
+  word-break: break-word;
+  max-width: 100%;
+}
+.app .warn,
+.app .raw {
+  color: #aa2525;
+}
+.app .raw {
+  background: #ffe1db;
+}
+.app .warn,
+.detail {
+  margin: 12px 0;
+}
+.app details {
+  margin: 12px 0;
+}
+.app summary {
+  cursor: pointer;
+}
+.app .plots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.app canvas {
+  width: 100%;
+}
+.app .plots .panel {
+  padding: 16px;
+}
+.app .plots h2 {
+  font-size: 1.32rem;
+}
+.app .line {
+  border-bottom: 1px solid #dddfea;
+  padding: 12px 0;
+}
+.app .row {
+  gap: 10px;
+}
+.app .top div {
+  font-size: 0.93rem;
+}
+@media (max-width: 780px) {
+  .app .plots {
+    grid-template-columns: 1fr;
+  }
+  .app .top {
+    margin-bottom: 32px;
+  }
+  .app .top div {
+    gap: 12px;
+  }
+  .app .row {
+    gap: 5px;
+  }
+  .app button {
+    padding: 10px;
+  }
+  .app .plots .panel {
+    margin: 0;
+  }
+}
