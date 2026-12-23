@@ -1,15 +1,5 @@
 # NYRA — Prompt and document privacy
 
-Air University Islamabad, Department of Creative Technologies  
-Web Engineering & AI, BS AI, 17 December 2026  
-Instructors Mr. Ammar Khan and Mr. Muhammad Abdullah
-
-| Group member | Roll number |
-| --- | --- |
-| Hassan Basharat | 249551 |
-| Muhammad Ibrahim | Pending |
-| Uzair Ahmed | Pending |
-
 NYRA helps writers find details that could identify a person before sharing a draft with an AI tool. The user decides what to hide, change or keep. The public demo includes the prompt editor, document scan, score comparison and PDF export. The full course app also includes accounts, an API, a database and charts.
 
 ## Live demo

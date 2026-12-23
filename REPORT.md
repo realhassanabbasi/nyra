@@ -1,8 +1,5 @@
 # NYRA · Engineering report
 
-**Course** — Web Engineering & AI, Air University Islamabad  
-**Team** — Hassan Basharat (249551), Muhammad Ibrahim, Uzair Ahmed
-
 ## Problem and scope
 
 People often put identifying details into otherwise ordinary requests. A writer needs to see precisely which words will change, keep the relationship between repeated values, and restore an answer without giving a third-party model the originals. NYRA combines a guest demonstration with a protected analysis service. It provides review assistance. It cannot certify de-identification.
