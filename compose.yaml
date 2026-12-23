@@ -1,0 +1,42 @@
+name: nyra
+services:
+  mongo:
+    image: mongo:7.0
+    command: ["mongod", "--bind_ip_all", "--nounixsocket"]
+    volumes:
+      - db:/data/db
+    healthcheck:
+      test: ["CMD","mongosh","--quiet","--eval","db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  api:
+    build: ./backend
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      JWT_SECRET: ${JWT_SECRET:?Generate .env with setup.py first}
+      ORIGIN: ${ORIGIN:-http://localhost:3000}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  gateway:
+    build: ./frontend
+    command: ["node","gateway.mjs"]
+    environment:
+      API_URL: http://api:8000
+      ORIGIN: ${ORIGIN:-http://localhost:3000}
+    depends_on:
+      api:
+        condition: service_healthy
+  web:
+    build: ./frontend
+    depends_on: [gateway]
+    ports: ["127.0.0.1:3000:3000"]
+volumes:
+  db:

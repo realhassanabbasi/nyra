@@ -1,0 +1,5 @@
+* text=auto
+*.png binary
+*.ttf binary
+*.jsonl text eol=lf
+*.pdf binary
