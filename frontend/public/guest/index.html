@@ -1,0 +1,173 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NYRA — Prompt privacy</title><meta name="description" content="Find and replace personal details in a prompt, then review the changes before sharing with AI."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><script defer src="motion.js"></script><script defer src="pdf-export.js"></script><script defer src="review.js"></script><script defer src="editor.js"></script></head>
+<body>
+<header><a class="brand" href="#home" aria-label="NYRA home"><span class="eyes" aria-hidden="true"><i></i><i></i></span><b><svg viewBox="0 0 1056 154" fill="none" stroke="currentColor" stroke-width="14" aria-hidden="true"><use href="#title-art"/></svg></b></a>
+<nav><i></i><a href="#home" aria-current="location">Home</a><a href="#editor">Editor</a><a href="#guide">Guide</a><a href="#why">Privacy</a></nav>
+<button id="sound" aria-label="Ambient sound" aria-pressed="false" title="Ambient sound"><span>Sound off</span><i></i><i></i><i></i><i></i><i></i></button></header>
+<main>
+<div id="home" role="group" aria-label="Introduction and editor" aria-roledescription="carousel">
+<section id="hero" data-intro="start">
+<div class="sky" aria-hidden="true"></div>
+<div class="center">
+<h1 aria-label="NYRA"><svg viewBox="0 0 1056 154" fill="none" stroke="currentColor" stroke-width="10" aria-hidden="true">
+<g id="title-art"><path d="M7 148V87a79 79 0 0 1 158 0v61"/>
+<path d="M302 6a79 79 0 0 0 158 0M381 85v63"/>
+<path d="M599 8h100a39 39 0 0 1 0 78h-98v62M661 86l77 62"/>
+<path d="M872 148 960 8l88 140" stroke-linejoin="round"/>
+<circle cx="960" cy="106" r="9" fill="currentColor" stroke="none"/></g>
+</svg></h1>
+<div class="invitation">
+<p>Keep personal details out of AI prompts.</p>
+<div class="actions"><a class="primary" href="#editor"><canvas></canvas><span>Try NYRA</span></a><a href="#guide" class="glass">How it works</a></div>
+</div></div><a href="#editor" class="down"><span class="mouse"></span>Scroll to explore</a>
+</section>
+<section id="editor"><div class="container">
+<div class="intro"><h2>Prompt editor</h2><p>Write a prompt or attach a PDF, Word or text file.</p></div>
+<div id="studio" class="work"></div>
+<section id="document-review" hidden aria-label="Document review" class="work">
+  <div class="review-head">
+    <strong id="file-name"></strong>
+    <label class="native-picker">Change file<input type="file" id="change-file" aria-label="Replace document"></label>
+    <button type="button" id="close-file" aria-label="Close document">×</button>
+  </div>
+  <p id="file-status" role="status"></p>
+  <div id="file-review-body" hidden>
+    <div id="review-summary" hidden>
+      <div class="score-line" role="status">
+        <div><span>Safety score</span><strong id="doc-score"></strong></div>
+        <span id="old-score"></span>
+      </div>
+      <div class="score-track" aria-hidden="true"><i></i></div>
+      <div class="risk-line">
+        <strong id="risk-level"></strong>
+        <span id="risk-total"></span>
+      </div>
+      <div id="content-warning" hidden></div>
+      <div id="risk-filters" role="group" aria-label="Filter highlights"></div>
+      <div class="risk-nav" hidden>
+        <span id="risk-description" aria-live="polite"></span>
+        <button id="change-risk" aria-controls="risk-editor" aria-expanded="false">Change</button>
+        <button id="earlier" aria-label="Previous finding">‹</button>
+        <span id="risk-index"></span>
+        <button id="later" aria-label="Next finding">›</button>
+      </div>
+      <form id="risk-editor" hidden>
+        <label for="replacement">Edit highlighted text</label>
+        <textarea id="replacement" rows="2" autocomplete="off" spellcheck="false" maxlength="200000"></textarea>
+        <div class="replace-actions">
+          <button id="cancel-risk" type="button">Cancel</button>
+          <button id="mask-risk" type="button">Hide this</button>
+          <button id="apply-risk" type="submit">Apply</button>
+        </div>
+      </form>
+    </div>
+    <textarea id="file-text" aria-label="Extracted text" spellcheck="false" autocomplete="off" maxlength="200000"></textarea>
+    <div id="file-results" hidden tabindex="0" role="region" aria-label="Highlighted text"></div>
+    <div class="review-actions">
+      <button id="edit-file" hidden>Edit text</button>
+      <button id="export-text" aria-expanded="false" aria-controls="export-options">Share copy ↗</button>
+      <button id="check-file" class="review-main">Check sharing risk</button>
+      <button id="undo-file" hidden>Undo</button>
+      <button id="hide-file" hidden>Hide flagged text</button>
+      <a id="download-pdf" class="review-main" download="NYRA-reviewed.pdf" hidden>Download PDF</a>
+    </div>
+    <p id="pdf-info" role="status" hidden></p>
+    <div id="export-options" hidden>
+      <p id="export-note" role="status"></p>
+      <div class="export-actions">
+        <button id="use-text">Use in editor</button>
+        <button id="share-text">Share .txt</button>
+        <a id="save-text" download="NYRA-review.txt">Save .txt</a>
+        <button id="copy-text">Copy text</button>
+      </div>
+    </div>
+    <details id="scan-help">
+      <summary>How scoring and PDF export work</summary>
+      <p>NYRA checks extracted text for identifiers, private context, explicit language and possible crime or threats. The English sentence model can miss clues and flag innocent passages. Content flags can also appear in quotes and news stories.</p>
+      <p>Each passage adds 75 risk points for sensitive records or access details, 20 for other personal details, or 10 for content alone. Overlapping flags count once at the highest weight. The score is 100 ÷ (1 + points ÷ 100), rounded to a whole percent.</p>
+      <p>A 100% score means no matches were found in the checked text. It cannot guarantee safe sharing. One sensitive record or five personal passages count as high privacy risk. Content warnings are separate.</p>
+      <p>Tap a highlight to edit it. Apply, Hide and Undo recheck your copy. For full-text edits, choose Check sharing risk again. The PDF uses the latest checked text and omits pictures, forms and original metadata. Complex formatting can change.</p>
+      <p>Hiding replaces every highlighted passage in the text copy. The original file stays on your device. The editor accepts up to 8,000 characters.</p>
+    </details>
+  </div>
+</section>
+</div></section>
+</div>
+<section id="guide" aria-labelledby="guide-title" aria-roledescription="carousel">
+  <div class="guidehead">
+    <h2 id="guide-title">How it works</h2>
+    <div class="steps" role="group" aria-label="Guide controls">
+      <button type="button" id="prev" aria-label="Previous step">‹</button>
+      <button type="button" id="play-guide" aria-label="Pause guide" aria-controls="slides"><span>Pause</span><i aria-hidden="true"></i></button>
+      <button type="button" id="next" aria-label="Next step">›</button>
+    </div>
+  </div>
+  <div id="slides" role="group" aria-label="Guide images. Swipe or use the left and right arrow keys to change steps." tabindex="0">
+    <canvas aria-hidden="true"></canvas>
+    <div class="step-marker" aria-hidden="true"></div>
+    <div class="step-marker" aria-hidden="true"></div>
+    <div class="step-marker" aria-hidden="true"></div>
+  </div>
+  <div class="guide-notes" aria-live="off" aria-atomic="true">
+    <article data-art="detect.webp" aria-label="Step 1 of 3">
+      <p>Find names, numbers and IDs.</p>
+    </article>
+    <article data-art="replace.webp" aria-label="Step 2 of 3" inert>
+      <p>Use one alias for each name.</p>
+    </article>
+    <article data-art="review.webp" aria-label="Step 3 of 3" inert>
+      <p><a href="#editor">Review your prompt before sharing.</a></p>
+    </article>
+  </div>
+</section>
+<section id="why" aria-labelledby="why-heading">
+<div class="privacy-story">
+  <div class="story-body">
+    <h2 id="why-heading">What gives you away?</h2>
+    <div class="mask-window">
+      <div class="story-options" role="group" aria-label="Privacy examples">
+        <button aria-pressed="true" aria-controls="lesson">Identity</button>
+        <button aria-pressed="false" aria-controls="lesson">Location</button>
+        <button aria-pressed="false" aria-controls="lesson">Passwords</button>
+      </div>
+    </div>
+    <div id="lesson" aria-live="polite" aria-atomic="true">
+      <p id="example-text">I’m <mark>Zoya Mir</mark>, a tutor at <mark>Cedar College</mark>.</p>
+    </div>
+    <button type="button" id="hide-details" aria-controls="example-text">Hide details</button>
+  </div>
+  <button class="monitor" type="button" aria-label="Hide details in the example" aria-controls="example-text">
+    <img src="watch.webp" width="1122" height="1402" alt="" loading="lazy" decoding="async">
+    <span class="tube" aria-hidden="true"><span class="tube-flash"></span>
+     <svg viewBox="0 0 1056 154" fill="none" stroke="currentColor" stroke-width="14"><use href="#title-art"/></svg>
+    </span>
+    <span class="monitor-corner" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-line" d="M4 4 20 20"/></svg></span>
+  </button>
+</div>
+</section>
+<section id="extension" aria-labelledby="extension-title">
+  <div class="chrome-row">
+    <div class="chrome-desc">
+      <p class="story-kicker">Coming soon</p>
+      <h2 id="extension-title">NYRA for Chrome</h2>
+      <p>Review personal details right where you type.</p>
+    </div>
+    <div class="chrome-action">
+      <button type="button" disabled title="Coming soon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10.4"/><circle cx="12" cy="12" r="4.6"/>
+          <path d="M12 7.4h9.3M8.02 14.3 3.37 6.25M15.98 14.3l-4.65 8.05"/>
+        </svg>
+        <span>Add to Chrome</span>
+      </button>
+
+    </div>
+  </div>
+</section>
+</main>
+<div class="end">
+  <footer>
+    <svg class="footer-logo" viewBox="0 0 1056 154" fill="none" stroke="currentColor" stroke-width="14" role="img" aria-label="NYRA"><use href="#title-art"/></svg>
+    <a class="back-top" href="#home">Back to top<span aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18V2m-7 7 7-7 7 7"/></svg></span></a>
+  </footer>
+</div>
+</body></html>
